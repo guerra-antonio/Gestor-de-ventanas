@@ -1,0 +1,13 @@
+[package]
+name = "gestor-core"
+description = "Lógica común de Gestor de Ventanas: secuencias, zonas, atajos y ajustes. Sin dependencias del sistema operativo."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

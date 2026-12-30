@@ -1,0 +1,19 @@
+# Dibuja el icono, los de la bandeja, las imágenes del instalador y las demostraciones
+# del README. Solo hace falta volver a ejecutarlo si cambia el dibujo:
+#   cargo run --manifest-path tools/arte/Cargo.toml
+[package]
+name = "arte"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+gestor-core = { path = "../../crates/core" }
+icns = "0.5"
+ico = "0.6"
+resvg = { version = "0.51", default-features = false }
+
+[profile.dev]
+opt-level = 2
+
+[workspace]

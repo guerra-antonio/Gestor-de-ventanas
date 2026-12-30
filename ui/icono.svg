@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><defs>
+<linearGradient id="placa" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#3a4d8f"/><stop offset="1" stop-color="#1d2850"/>
+</linearGradient>
+<linearGradient id="destacada" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ffcb5c"/><stop offset="1" stop-color="#ff9d1c"/>
+</linearGradient></defs><g transform="scale(1)">
+<rect x="24" y="24" width="976" height="976" rx="220" fill="url(#placa)"/>
+<rect x="26" y="26" width="972" height="972" rx="218" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="4"/>
+<rect x="152" y="282" width="220" height="460" rx="40" fill="#c9d4ff" fill-opacity="0.42"/><rect x="402" y="282" width="220" height="460" rx="40" fill="#c9d4ff" fill-opacity="0.42"/><rect x="652" y="282" width="220" height="460" rx="40" fill="url(#destacada)"/></g></svg>

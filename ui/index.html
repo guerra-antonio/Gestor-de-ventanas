@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Gestor de Ventanas</title>
+    <link rel="stylesheet" href="estilo.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <img src="icono.svg" alt="" width="32" height="32" />
+        <h1>Gestor de Ventanas</h1>
+        <div class="tabs" role="tablist" aria-label="Secciones">
+          <button role="tab" id="tab-ajustes" aria-controls="ajustes">Ajustes</button>
+          <button role="tab" id="tab-guia" aria-controls="guia">Guía de atajos</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Solo en un Mac. -->
+    <aside id="permission" hidden>
+      <section class="card">
+        <h2>Falta un permiso</h2>
+        <p>
+          macOS solo deja mover las ventanas de otros programas si tú lo permites. Mientras
+          tanto, los atajos no harán nada. Este programa no lo usa para otra cosa: no ve lo que
+          escribes ni lo que hay en las ventanas.
+        </p>
+        <p id="permission-steps"></p>
+        <p>En cuanto lo hagas, este aviso desaparecerá.</p>
+        <button class="primary" id="permission-ask">Dar el permiso</button>
+      </section>
+    </aside>
+
+    <main id="ajustes" role="tabpanel" aria-labelledby="tab-ajustes">
+      <section class="card">
+        <div class="head">
+          <h2 id="time-title">Tiempo entre pulsaciones</h2>
+          <label class="field">
+            <input
+              id="time-field"
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Tiempo entre pulsaciones, en segundos"
+            />
+            <span aria-hidden="true">s</span>
+          </label>
+        </div>
+        <input
+          id="time-slider"
+          type="range"
+          step="1"
+          aria-labelledby="time-title"
+          aria-describedby="time-help"
+        />
+        <div class="ends" aria-hidden="true">
+          <span id="time-min"></span>
+          <span id="time-max"></span>
+        </div>
+        <p id="time-help">
+          Si vuelves a pulsar una flecha antes de que pase este tiempo, la ventana se mueve
+          desde la posición que acabas de elegir. Si esperas más, empiezas de nuevo.
+        </p>
+        <p class="message" id="time-message" role="alert"></p>
+        <button class="link" id="time-reset"></button>
+      </section>
+
+      <section class="card">
+        <h2 id="grid-title">Cuadrícula</h2>
+        <p>Las partes en que se divide la pantalla.</p>
+        <div class="choices" role="radiogroup" aria-labelledby="grid-title">
+          <label>
+            <span class="sketches" aria-hidden="true">
+              <span class="sketch wide"><i></i><i></i><i></i></span>
+              <span class="sketch"><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="option"><input type="radio" name="grid" value="auto" />Automática</span>
+            <small id="grid-auto"></small>
+          </label>
+          <label>
+            <span class="sketches" aria-hidden="true">
+              <span class="sketch wide"><i></i><i></i><i></i></span>
+            </span>
+            <span class="option"><input type="radio" name="grid" value="ultrawide" />Ultrawide</span>
+            <small>Tercios, y cuartos junto a una ventana que ocupe la mitad.</small>
+          </label>
+          <label>
+            <span class="sketches" aria-hidden="true">
+              <span class="sketch"><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span class="option"><input type="radio" name="grid" value="quadrants" />Normal</span>
+            <small>Solo mitades y esquinas.</small>
+          </label>
+        </div>
+        <p class="message" id="grid-message" role="alert"></p>
+      </section>
+
+      <section class="card">
+        <h2>Atajos</h2>
+        <p>Haz clic en una combinación para cambiarla.</p>
+        <ul class="rows" id="shortcuts"></ul>
+        <p class="message" id="shortcuts-message" role="alert"></p>
+        <button class="link" id="shortcuts-reset">Volver a los atajos iniciales</button>
+      </section>
+
+      <section class="card">
+        <h2>General</h2>
+        <ul class="rows">
+          <li>
+            <label for="animated">
+              <strong>Animar los movimientos</strong>
+              <small id="animated-help"></small>
+            </label>
+            <input type="checkbox" role="switch" id="animated" />
+          </li>
+          <li>
+            <label for="at-login">
+              <strong>Abrir al iniciar sesión</strong>
+              <small>Los atajos estarán listos nada más encender el equipo.</small>
+            </label>
+            <input type="checkbox" role="switch" id="at-login" />
+          </li>
+          <li>
+            <label for="administrator">
+              <strong>Mover también programas de administrador</strong>
+              <small id="administrator-help"></small>
+            </label>
+            <input type="checkbox" role="switch" id="administrator" />
+          </li>
+        </ul>
+        <p class="message" id="general-message" role="alert"></p>
+      </section>
+
+      <footer>Los cambios se guardan solos. Versión <span id="version"></span></footer>
+    </main>
+
+    <main id="guia" role="tabpanel" aria-labelledby="tab-guia" hidden>
+      <section class="card try" id="try">
+        <div>
+          <h2 id="try-title">Pruébalo aquí</h2>
+          <p id="try-text"></p>
+          <label class="inline" id="try-login" hidden>
+            <input type="checkbox" role="switch" id="try-at-login" />
+            <span>Abrir siempre al iniciar sesión</span>
+          </label>
+        </div>
+        <figure>
+          <div class="screen" id="live"><div class="window" hidden></div></div>
+          <figcaption id="live-text" role="status">Aquí verás dónde queda la ventana</figcaption>
+        </figure>
+      </section>
+      <section class="card">
+        <h2>Cómo se encadenan</h2>
+        <p id="chain-text"></p>
+      </section>
+      <div id="sections"></div>
+    </main>
+  </body>
+</html>

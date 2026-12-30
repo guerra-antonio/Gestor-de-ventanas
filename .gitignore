@@ -1,0 +1,13 @@
+# Lo que se genera al compilar.
+target/
+src-tauri/gen/
+
+# Entregas: no van en el repositorio.
+/instaladores
+/anterior
+/*.zip
+
+# Lo que deja el sistema.
+.DS_Store
+Thumbs.db
+desktop.ini

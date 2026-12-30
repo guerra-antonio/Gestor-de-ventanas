@@ -1,0 +1,117 @@
+[package]
+name = "gestor-platform"
+description = "Lo que depende del sistema operativo: atajos globales, ventanas, inicio de sesión y permisos."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+gestor-core.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Las mismas versiones que usa Tauri, para no compilarlas dos veces.
+block2 = "0.6.2"
+dispatch2 = "0.3.1"
+libc = "0.2.189"
+objc2 = "0.6.5"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = [
+    "NSAccessibility",
+    "NSAlert",
+    "NSApplication",
+    "NSControl",
+    "NSGraphics",
+    "NSResponder",
+    "NSRunningApplication",
+    "NSScreen",
+    "NSView",
+    "NSWindow",
+    "NSWorkspace",
+    "libc",
+    "std",
+] }
+objc2-application-services = { version = "0.3.2", default-features = false, features = [
+    "AXError",
+    "AXUIElement",
+    "AXValue",
+    "HIServices",
+    "libc",
+    "std",
+] }
+objc2-core-foundation = "0.3.2"
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = [
+    "CGEventSource",
+    "CGEventTypes",
+    "CGGeometry",
+    "CGRemoteOperation",
+    "CGWindow",
+    "std",
+] }
+objc2-core-video = { version = "0.3.2", default-features = false, features = [
+    "CVBase",
+    "CVDisplayLink",
+    "CVReturn",
+    "objc2-core-graphics",
+    "std",
+] }
+objc2-foundation = "0.3.2"
+objc2-service-management = { version = "0.3.2", default-features = false, features = [
+    "SMAppService",
+    "objc2",
+    "objc2-foundation",
+    "std",
+] }
+objc2-user-notifications = { version = "0.3.2", default-features = false, features = [
+    "UNNotification",
+    "UNNotificationContent",
+    "UNNotificationRequest",
+    "UNNotificationResponse",
+    "UNNotificationTrigger",
+    "UNUserNotificationCenter",
+    "bitflags",
+    "block2",
+    "std",
+] }
+
+[target.'cfg(windows)'.dependencies]
+# La misma versión que usa Tauri, para no compilarla dos veces.
+windows = { version = "0.62.2", features = [
+    "Data_Xml_Dom",
+    "Foundation",
+    "UI_Notifications",
+    "Win32_Foundation",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Security_Authorization",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Registry",
+    "Win32_System_TaskScheduler",
+    "Win32_System_Threading",
+    "Win32_System_Variant",
+    "Win32_UI_Accessibility",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+objc2-app-kit = { version = "0.3.2", default-features = false, features = [
+    "NSColor",
+    "NSEvent",
+    "block2",
+] }
+objc2-core-graphics = { version = "0.3.2", default-features = false, features = [
+    "CGEvent",
+    "CGEventSource",
+    "CGEventTypes",
+    "CGRemoteOperation",
+] }
+
+[[test]]
+name = "ventanas_reales_mac"
+# macOS entrega los atajos al hilo principal, que en las pruebas corrientes no atiende nada.
+harness = false
+
+[lints]
+workspace = true
